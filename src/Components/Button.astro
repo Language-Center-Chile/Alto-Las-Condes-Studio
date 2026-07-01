@@ -1,0 +1,22 @@
+---
+interface ButtonProps{
+  href: string;
+  title: string;
+  'data-t'?: string;
+}
+
+const { href, title, 'data-t': dataT } = Astro.props as ButtonProps;
+---
+<!-- From Uiverse.io by Ariful2634 --> 
+<a 
+  href={href}
+  class="inline-flex items-center justify-center text-sm min-w-24 px-4 h-9 rounded-full bg-emerald-500 text-white relative overflow-hidden group z-10 hover:text-white duration-1000 cursor-pointer whitespace-nowrap"
+>
+  <span
+    class="absolute bg-emerald-600 w-28 h-28 rounded-full group-hover:scale-100 scale-0 -z-10 -left-1 -top-8 group-hover:duration-500 duration-700 origin-center transform transition-all"
+  ></span>
+  <span
+    class="absolute bg-emerald-800 w-28 h-28 -left-1 -top-8 rounded-full group-hover:scale-100 scale-0 -z-10 group-hover:duration-700 duration-500 origin-center transform transition-all"
+  ></span>
+  <span class="mr-2" data-t={dataT}>{title}</span>
+</a>

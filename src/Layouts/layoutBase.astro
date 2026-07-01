@@ -1,0 +1,180 @@
+---
+import '../styles/global.css'
+---
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alto Las Condes Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <script is:inline>
+      (function() {
+        const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <script is:inline>
+      const translations = {
+        es: {
+          "nav-inicio": "Inicio",
+          "nav-habitaciones": "Habitaciones",
+          "nav-servicios": "Servicios",
+          "nav-contacto": "Contacto",
+          "nav-disponibilidad": "Ver Disponibilidad",
+          "off-banner": "Reserva directo: 10% OFF | Members: 15% OFF",
+          "off-btn": "IR",
+          "hero-brand": "Alto Las Condes Studio",
+          "hero-bookNow": "Reservar Ahora",
+          "hero-explore": "Explorar Studio",
+          "prop-eyebrow": "Alojamiento Exclusivo",
+          "prop-title": "Nuestras Propiedades",
+          "prop-subtitle": "Descubre hospedajes flexibles y diseñados a tu medida en el corazón del exclusivo barrio El Golf.",
+          "prop-verMas": "Ver Más",
+          "prop-rugendas-badge": "Hotel Boutique",
+          "prop-rugendas-desc": "Un hotel acogedor, inspirado en Chile, donde podrás vivir una experiencia única, ubicado en el barrio El Golf, la mejor ubicación de Santiago.",
+          "prop-select-badge": "Time Select",
+          "prop-select-desc": "Departamentos ejecutivos, pensados en tu comodidad. No es un hotel, es tu lugar, en el barrio El Golf, la mejor ubicación de Santiago.",
+          "prop-suite-badge": "Time Suite",
+          "prop-suite-desc": "Departamentos confortables y funcionales, para familias y viajeros internacionales y ejecutivos, en el barrio El Golf, la mejor ubicación de Santiago.",
+          "prop-stay-badge": "Time Stay",
+          "prop-stay-desc": "Departamentos amplios y prácticos, ideales para estadías largas. Tu refugio en el barrio El Golf, la mejor ubicación de Santiago.",
+          "footer-desc": "Descubre la sofisticación del diseño contemporáneo y el máximo confort en la mejor ubicación de Santiago. Tu espacio ideal, diseñado para inspirar.",
+          "footer-explorar": "Explorar",
+          "footer-contacto": "Contacto",
+          "footer-privacidad": "Privacidad",
+          "footer-terminos": "Términos",
+          "footer-volver": "Volver arriba",
+          "footer-copyright": "Todos los derechos reservados."
+        },
+        en: {
+          "nav-inicio": "Home",
+          "nav-habitaciones": "Rooms",
+          "nav-servicios": "Services",
+          "nav-contacto": "Contact",
+          "nav-disponibilidad": "Check Availability",
+          "off-banner": "Book direct: 10% OFF | Members: 15% OFF",
+          "off-btn": "GO",
+          "hero-brand": "Alto Las Condes Studio",
+          "hero-bookNow": "Book Now",
+          "hero-explore": "Explore Studio",
+          "prop-eyebrow": "Exclusive Accommodation",
+          "prop-title": "Our Properties",
+          "prop-subtitle": "Discover flexible accommodations tailored to your needs in the heart of the exclusive El Golf neighborhood.",
+          "prop-verMas": "See More",
+          "prop-rugendas-badge": "Boutique Hotel",
+          "prop-rugendas-desc": "A cozy hotel, inspired by Chile, where you can live a unique experience, located in the El Golf neighborhood, the best location in Santiago.",
+          "prop-select-badge": "Time Select",
+          "prop-select-desc": "Executive apartments, designed for your comfort. It's not a hotel, it's your place, in the El Golf neighborhood, the best location in Santiago.",
+          "prop-suite-badge": "Time Suite",
+          "prop-suite-desc": "Comfortable and functional apartments for families, international travelers, and executives, in the El Golf neighborhood, the best location in Santiago.",
+          "prop-stay-badge": "Time Stay",
+          "prop-stay-desc": "Spacious and practical apartments, ideal for long stays. Your refuge in the El Golf neighborhood, the best location in Santiago.",
+          "footer-desc": "Discover the sophistication of contemporary design and maximum comfort in the best location in Santiago. Your ideal space, designed to inspire.",
+          "footer-explorar": "Explore",
+          "footer-contacto": "Contact",
+          "footer-privacidad": "Privacy",
+          "footer-terminos": "Terms",
+          "footer-volver": "Back to top",
+          "footer-copyright": "All rights reserved."
+        },
+        pt: {
+          "nav-inicio": "Início",
+          "nav-habitaciones": "Quartos",
+          "nav-servicios": "Serviços",
+          "nav-contacto": "Contato",
+          "nav-disponibilidad": "Ver Disponibilidade",
+          "off-banner": "Reserve direto: 10% OFF | Members: 15% OFF",
+          "off-btn": "IR",
+          "hero-brand": "Alto Las Condes Studio",
+          "hero-bookNow": "Reservar Agora",
+          "hero-explore": "Explorar Studio",
+          "prop-eyebrow": "Acomodação Exclusiva",
+          "prop-title": "Nossas Propriedades",
+          "prop-subtitle": "Descubra hospedagens flexíveis e sob medida no coração do exclusivo bairro El Golf.",
+          "prop-verMas": "Ver Mais",
+          "prop-rugendas-badge": "Hotel Boutique",
+          "prop-rugendas-desc": "Um hotel acolhedor, inspirado no Chile, onde você poderá viver uma experiência única, localizado no bairro El Golf, a melhor localização de Santiago.",
+          "prop-select-badge": "Time Select",
+          "prop-select-desc": "Apartamentos executivos, pensados para o seu conforto. Não é um hotel, é o seu lugar, no bairro El Golf, a melhor localização de Santiago.",
+          "prop-suite-badge": "Time Suite",
+          "prop-suite-desc": "Apartamentos confortáveis e funcionais, para famílias, viajantes internacionais e executivos, no bairro El Golf, a melhor localização de Santiago.",
+          "prop-stay-badge": "Time Stay",
+          "prop-stay-desc": "Apartamentos amplos e práticos, ideais para estadias longas. Seu refúgio no bairro El Golf, a melhor localização de Santiago.",
+          "footer-desc": "Descubra a sofisticação del design contemporâneo e o máximo conforto na melhor localização de Santiago. O seu espaço ideal, projetado para inspirar.",
+          "footer-explorar": "Explorar",
+          "footer-contacto": "Contato",
+          "footer-privacidad": "Privacidade",
+          "footer-terminos": "Termos",
+          "footer-volver": "Voltar ao topo",
+          "footer-copyright": "Todos os direitos reservados."
+        }
+      };
+
+      function updatePageLanguage() {
+        const params = new URLSearchParams(window.location.search);
+        const lang = params.get('lang') || localStorage.getItem('preferred-lang') || 'es';
+        const validLangs = ['es', 'en', 'pt'];
+        const selectedLang = validLangs.includes(lang) ? lang : 'es';
+
+        localStorage.setItem('preferred-lang', selectedLang);
+        document.documentElement.setAttribute('lang', selectedLang);
+
+        // Translate all elements with data-t attribute
+        document.querySelectorAll('[data-t]').forEach(el => {
+          const key = el.getAttribute('data-t');
+          if (translations[selectedLang] && translations[selectedLang][key]) {
+            el.textContent = translations[selectedLang][key];
+          }
+        });
+      }
+
+      // Intercept flag clicks for instant client-side translations without full reloads
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('a[href*="lang="]');
+        if (target) {
+          e.preventDefault();
+          const href = target.getAttribute('href');
+          if (!href) return;
+          const match = href.match(/lang=([^&#]+)/);
+          const lang = match ? match[1] : 'es';
+          
+          const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?lang=' + lang + window.location.hash;
+          window.history.pushState({ path: newUrl }, '', newUrl);
+          
+          updatePageLanguage();
+        }
+      });
+
+      // Run immediately
+      updatePageLanguage();
+      document.addEventListener('DOMContentLoaded', updatePageLanguage);
+      console.log('https://github.com/TOZZTY-UI');
+    </script>
+    <style is:inline>
+      /* Active language chip styling driven dynamically by html[lang] */
+      html[lang="es"] a[href="?lang=es"].desktop-flag,
+      html[lang="en"] a[href="?lang=en"].desktop-flag,
+      html[lang="pt"] a[href="?lang=pt"].desktop-flag {
+        background-color: #10b981 !important;
+        border-color: #10b981 !important;
+        color: #ffffff !important;
+        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+      }
+
+      html[lang="es"] a[href="?lang=es"].mobile-flag,
+      html[lang="en"] a[href="?lang=en"].mobile-flag,
+      html[lang="pt"] a[href="?lang=pt"].mobile-flag {
+        background-color: #10b981 !important;
+        border-color: #10b981 !important;
+        color: #ffffff !important;
+        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18);
+      }
+    </style>
+</head>
+<body>
+    <slot/>
+</body>
+</html>

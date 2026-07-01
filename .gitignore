@@ -1,0 +1,103 @@
+# Build outputs
+dist/
+.astro/
+.output/
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Runtime / cache data
+.cache/
+.vite/
+.turbo/
+.parcel-cache/
+.next/
+.nuxt/
+.svelte-kit/
+.vercel/
+.netlify/
+
+# Environment files and local secrets
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+!.env.example
+
+# Editor / IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# OS generated files
+$RECYCLE.BIN/
+*.lnk
+
+# Test coverage and reports
+coverage/
+*.lcov
+.nyc_output/
+junit.xml
+test-results/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Temporary and scratch files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Compressed / uploaded assets not meant for VCS
+src/images/*.zip
+public/uploads/
+
+# Astro specific
+.astro/
+
+# shadcn / component registry local state
+.shadcn/
+
+# Auth tokens and credentials
+**/credentials.json
+**/service-account*.json
+**/*.pem
+**/*.key
+**/*.crt
+
+# Build artifacts from third-party
+.pnp.*
+.pnpm-store/
+
+# Local config overrides
+*.local.json
+*.local.yaml
+*.local.yml

@@ -1,0 +1,422 @@
+---
+export interface Testimonial {
+  text: string;
+  author: string;
+  role?: string;
+  date?: string;
+}
+
+const testimonials: Testimonial[] = [
+  {
+    text: "Excelente ubicación, una vista espectacular de la ciudad y el departamento impecable. Ideal para relajarse.",
+    author: "María Paz Ugarte",
+    role: "Santiago, Chile",
+    date: "Enero 2026"
+  },
+  {
+    text: "El diseño del studio es moderno y acogedor. Todo funciona perfecto y la atención fue de primer nivel.",
+    author: "Juan Pablo Bennett",
+    role: "Mendoza, Argentina",
+    date: "Febrero 2026"
+  },
+  {
+    text: "Una experiencia maravillosa. El espacio es muy luminoso, tranquilo y con un equipamiento inmejorable.",
+    author: "Sofía Reinhardt",
+    role: "Berlín, Alemania",
+    date: "Marzo 2026"
+  }
+]
+---
+
+<section id="testimonios" class="testimonials-section">
+  <!-- Dark overlay -->
+  <div class="section-overlay"></div>
+
+  <div class="testimonials-container">
+    <header class="testimonials-header">
+      <h6 class="eyebrow" data-visible="false">
+        <span class="eyebrow-txt">Real Stories</span>
+      </h6>
+    </header>
+
+    <div class="testimonials-gallery-wrapper">
+      <!-- Carousel Slider container -->
+      <div class="testimonials-slider">
+        {
+          testimonials.map((item, index) => (
+            <article class="testimonial-slide" data-active={index === 0 ? "true" : "false"} style={`--index: ${index}`}>
+              <div class="testimonial-quote">
+                <blockquote class="testimonial-text">&ldquo;{item.text}&rdquo;</blockquote>
+              </div>
+              
+              <div class="testimonial-details">
+                <div class="testimonial-info">
+                  <h5 class="author-name">{item.author}{item.role ? `, ${item.role}` : ""}</h5>
+                  {item.date && <h6 class="testimonial-date">{item.date}</h6>}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Navigation Arrows (Floated Left and Right) -->
+      <button class="nav-button prev-button" aria-label="Anterior">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="nav-button next-button" aria-label="Siguiente">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Pagination Dots -->
+      <div class="pagination-dots">
+        {
+          testimonials.map((_, index) => (
+            <button class="dot" data-active={index === 0 ? "true" : "false"} data-index={index} aria-label={`Ir al testimonio ${index + 1}`}></button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initCarousel() {
+    const slides = document.querySelectorAll('.testimonial-slide') as NodeListOf<HTMLElement>;
+    const dots = document.querySelectorAll('.pagination-dots .dot') as NodeListOf<HTMLElement>;
+    const prevBtn = document.querySelector('.prev-button') as HTMLElement;
+    const nextBtn = document.querySelector('.next-button') as HTMLElement;
+    let currentIndex = 0;
+    let autoplayInterval: ReturnType<typeof setInterval>;
+
+    if (slides.length === 0) return;
+
+    function showSlide(index: number) {
+      // Wrap index
+      if (index >= slides.length) currentIndex = 0;
+      else if (index < 0) currentIndex = slides.length - 1;
+      else currentIndex = index;
+
+      slides.forEach((slide, i) => {
+        slide.setAttribute('data-active', i === currentIndex ? 'true' : 'false');
+      });
+
+      dots.forEach((dot, i) => {
+        dot.setAttribute('data-active', i === currentIndex ? 'true' : 'false');
+      });
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayInterval = setInterval(() => {
+        showSlide(currentIndex + 1);
+      }, 6000);
+    }
+
+    function stopAutoplay() {
+      if (autoplayInterval) clearInterval(autoplayInterval);
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        showSlide(currentIndex - 1);
+        startAutoplay();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        showSlide(currentIndex + 1);
+        startAutoplay();
+      });
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const targetIndex = parseInt(dot.getAttribute('data-index') || '0', 10);
+        showSlide(targetIndex);
+        startAutoplay();
+      });
+    });
+
+    // Start autoplay on load
+    startAutoplay();
+  }
+
+  // Setup animations on intersection
+  const header = document.querySelector('.eyebrow')
+  if (header) {
+    const headerObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            header.setAttribute('data-visible', 'true');
+            headerObserver.unobserve(header)
+          }
+        }
+      },
+      { threshold: 0.5 }
+    )
+    headerObserver.observe(header)
+  }
+
+  // Initialize carousel
+  document.addEventListener('astro:page-load', initCarousel);
+  initCarousel();
+</script>
+
+<style>
+  .testimonials-section {
+    position: relative;
+    padding: 8rem 1.25rem;
+    background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #ffffff;
+    overflow: hidden;
+  }
+
+  .section-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 18, 24, 0.82); /* Dark elegant overlay */
+    z-index: 1;
+  }
+
+  .testimonials-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    z-index: 2;
+  }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+
+  .eyebrow[data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .eyebrow-txt {
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #ffffff;
+    border-bottom: 2px solid var(--color-copper, #d4af37);
+    padding-bottom: 6px;
+  }
+
+  .testimonials-gallery-wrapper {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1.5rem 0;
+  }
+
+  .testimonials-slider {
+    position: relative;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .testimonial-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.97) translateY(8px);
+    transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+
+  .testimonial-slide[data-active="true"] {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1) translateY(0);
+    z-index: 2;
+  }
+
+  .testimonial-quote {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .testimonial-text {
+    font-family: var(--font-body), sans-serif;
+    font-size: clamp(1.35rem, 3.2vw, 2.1rem);
+    line-height: 1.6;
+    color: #ffffff;
+    margin: 0;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  .testimonial-details {
+    margin-top: 0.5rem;
+  }
+
+  .testimonial-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .author-name {
+    font-family: var(--font-body), sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .testimonial-date {
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.45);
+    margin: 0;
+  }
+
+  /* Slider Controls: Floating Arrows Left and Right */
+  .nav-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .prev-button {
+    left: -80px;
+  }
+
+  .next-button {
+    right: -80px;
+  }
+
+  .nav-button:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .nav-button:active {
+    transform: translateY(-50%) scale(0.95);
+  }
+
+  /* Pagination Dots */
+  .pagination-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .dot[data-active="true"] {
+    background: #ffffff;
+    transform: scale(1.2);
+    width: 20px;
+    border-radius: 4px;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1023px) {
+    .testimonials-section {
+      padding: 6rem 1.5rem;
+    }
+
+    .prev-button {
+      left: -20px;
+    }
+
+    .next-button {
+      right: -20px;
+    }
+
+    .nav-button {
+      width: 44px;
+      height: 44px;
+      background: rgba(18, 18, 24, 0.6);
+      backdrop-filter: blur(4px);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .testimonials-section {
+      padding: 5rem 1.25rem;
+      background-attachment: scroll; /* better performance on mobile */
+    }
+
+    .testimonials-gallery-wrapper {
+      padding: 1rem 0;
+    }
+
+    .testimonials-slider {
+      min-height: 280px;
+    }
+
+    .testimonial-text {
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      line-height: 1.5;
+    }
+
+    .nav-button {
+      display: none; /* Swipe/dots navigation is preferred on narrow mobile */
+    }
+  }
+</style>

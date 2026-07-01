@@ -1,0 +1,23 @@
+---
+import LayoutBase from '../Layouts/layoutBase.astro'
+import Off from '../Components/Off.astro'
+import NavBar from '../Components/NavBar.astro'
+import Hero from '../Components/Hero.astro'
+import Properties from '../Components/Properties.astro'
+import RealStories from '../Components/RealStories.astro'
+import Footer from '../Components/Footer.astro'
+
+const url = Astro.url;
+const rawLang = url.searchParams.get('lang') || 'es';
+const lang = ['es', 'en', 'pt'].includes(rawLang) ? rawLang : 'es';
+---
+<LayoutBase >
+  <Off lang={lang} />
+  <NavBar lang={lang} />
+  <Hero lang={lang} />
+  <Properties lang={lang} />
+  <RealStories />
+  <Footer lang={lang} />
+</LayoutBase>
+
+

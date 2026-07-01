@@ -1,0 +1,599 @@
+---
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'es' } = Astro.props;
+
+const translations = {
+  es: {
+    eyebrow: "Hotel Boutique",
+    title: "NUESTRAS PROPIEDADES",
+    verMas: "Ver Más",
+    properties: [
+      {
+        id: "rugendas",
+        eyebrow: "Hotel Boutique",
+        name: "RUGENDAS",
+        description: "Un hotel acogedor, inspirado en Chile, donde podrás vivir una experiencia única, ubicado en el barrio el Golf, la mejor ubicación de Santiago.",
+        link: "https://www.rugendas.cl",
+        mainImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://theplace.cl/wp-content/uploads/2025/12/Opensuiteterraza-4-3.webp",
+        bgImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner rugendas-logo">
+          <span class="logo-circle"></span>
+          <div class="logo-text-group">
+            <span class="logo-main">RUGENDAS</span>
+            <span class="logo-sub">Hotel Boutique</span>
+          </div>
+        </div>`
+      },
+      {
+        id: "select",
+        eyebrow: "Executive Apartments",
+        name: "ELEGANT APARTMENTS",
+        description: "Departamentos ejecutivos, pensados en tu comodidad. No es un hotel, es tu lugar, en el barrio el Golf, la mejor ubicación de Santiago.",
+        link: "https://www.time.cl/alojamientos/time-select/",
+        mainImage: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=400",
+        bgImage: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner time-logo">
+          <span class="time-brand">time</span>
+          <div class="logo-text-group">
+            <span class="logo-main">SELECT</span>
+            <span class="logo-sub">Elegant Apartments</span>
+          </div>
+        </div>`
+      },
+      {
+        id: "suite",
+        eyebrow: "Comfort Apartments",
+        name: "COMFORT APARTMENTS",
+        description: "Departamentos confortables y funcionales, para familias y viajeros internacionales y ejecutivos, en el barrio el Golf, la mejor ubicación de Santiago.",
+        link: "https://www.time.cl/alojamientos/time-suite/",
+        mainImage: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=400",
+        bgImage: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner time-logo">
+          <span class="time-brand grey">time</span>
+          <div class="logo-text-group">
+            <span class="logo-main">SUITE</span>
+            <span class="logo-sub">Comfort Apartments</span>
+          </div>
+        </div>`
+      },
+      {
+        id: "stay",
+        eyebrow: "Essential Apartments",
+        name: "ESSENTIAL APARTMENTS",
+        description: "Departamentos amplios y prácticos, ideales para estadías largas. Tu refugio en el barrio el Golf, la mejor ubicación de Santiago.",
+        link: "https://www.time.cl/alojamientos/time-stay/",
+        mainImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://images.unsplash.com/photo-1548623966-2d17d52ef4a4?auto=format&fit=crop&q=80&w=400",
+        bgImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner time-logo">
+          <span class="time-brand">time</span>
+          <div class="logo-text-group">
+            <span class="logo-main">STAY</span>
+            <span class="logo-sub">Essential Apartments</span>
+          </div>
+        </div>`
+      }
+    ]
+  },
+  en: {
+    eyebrow: "Boutique Hotel",
+    title: "OUR PROPERTIES",
+    verMas: "See More",
+    properties: [
+      {
+        id: "rugendas",
+        eyebrow: "Boutique Hotel",
+        name: "RUGENDAS",
+        description: "A cozy hotel, inspired by Chile, where you can live a unique experience, located in the El Golf neighborhood, the best location in Santiago.",
+        link: "https://www.rugendas.cl",
+        mainImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://theplace.cl/wp-content/uploads/2025/12/Opensuiteterraza-4-3.webp",
+        bgImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner rugendas-logo">
+          <span class="logo-circle"></span>
+          <div class="logo-text-group">
+            <span class="logo-main">RUGENDAS</span>
+            <span class="logo-sub">Boutique Hotel</span>
+          </div>
+        </div>`
+      },
+      {
+        id: "select",
+        eyebrow: "Executive Apartments",
+        name: "ELEGANT APARTMENTS",
+        description: "Executive apartments, designed for your comfort. It's not a hotel, it's your place, in the El Golf neighborhood, the best location in Santiago.",
+        link: "https://www.time.cl/alojamientos/time-select/",
+        mainImage: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=400",
+        bgImage: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner time-logo">
+          <span class="time-brand">time</span>
+          <div class="logo-text-group">
+            <span class="logo-main">SELECT</span>
+            <span class="logo-sub">Elegant Apartments</span>
+          </div>
+        </div>`
+      },
+      {
+        id: "suite",
+        eyebrow: "Comfort Apartments",
+        name: "COMFORT APARTMENTS",
+        description: "Comfortable and functional apartments for families, international travelers, and executives, in the El Golf neighborhood, the best location in Santiago.",
+        link: "https://www.time.cl/alojamientos/time-suite/",
+        mainImage: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=400",
+        bgImage: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner time-logo">
+          <span class="time-brand grey">time</span>
+          <div class="logo-text-group">
+            <span class="logo-main">SUITE</span>
+            <span class="logo-sub">Comfort Apartments</span>
+          </div>
+        </div>`
+      },
+      {
+        id: "stay",
+        eyebrow: "Essential Apartments",
+        name: "ESSENTIAL APARTMENTS",
+        description: "Spacious and practical apartments, ideal for long stays. Your refuge in the El Golf neighborhood, the best location in Santiago.",
+        link: "https://www.time.cl/alojamientos/time-stay/",
+        mainImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://images.unsplash.com/photo-1548623966-2d17d52ef4a4?auto=format&fit=crop&q=80&w=400",
+        bgImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner time-logo">
+          <span class="time-brand">time</span>
+          <div class="logo-text-group">
+            <span class="logo-main">STAY</span>
+            <span class="logo-sub">Essential Apartments</span>
+          </div>
+        </div>`
+      }
+    ]
+  },
+  pt: {
+    eyebrow: "Hotel Boutique",
+    title: "NOSSAS PROPRIEDADES",
+    verMas: "Ver Mais",
+    properties: [
+      {
+        id: "rugendas",
+        eyebrow: "Hotel Boutique",
+        name: "RUGENDAS",
+        description: "Um hotel acolhedor, inspirado no Chile, onde você poderá viver uma experiência única, localizado no bairro El Golf, a melhor localização de Santiago.",
+        link: "https://www.rugendas.cl",
+        mainImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://theplace.cl/wp-content/uploads/2025/12/Opensuiteterraza-4-3.webp",
+        bgImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner rugendas-logo">
+          <span class="logo-circle"></span>
+          <div class="logo-text-group">
+            <span class="logo-main">RUGENDAS</span>
+            <span class="logo-sub">Hotel Boutique</span>
+          </div>
+        </div>`
+      },
+      {
+        id: "select",
+        eyebrow: "Apartamentos Executivos",
+        name: "ELEGANT APARTMENTS",
+        description: "Apartamentos executivos, pensados para o seu conforto. Não é um hotel, é o seu lugar, no bairro El Golf, a melhor localização de Santiago.",
+        link: "https://www.time.cl/alojamientos/time-select/",
+        mainImage: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=400",
+        bgImage: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner time-logo">
+          <span class="time-brand">time</span>
+          <div class="logo-text-group">
+            <span class="logo-main">SELECT</span>
+            <span class="logo-sub">Elegant Apartments</span>
+          </div>
+        </div>`
+      },
+      {
+        id: "suite",
+        eyebrow: "Apartamentos Confortáveis",
+        name: "COMFORT APARTMENTS",
+        description: "Apartamentos confortáveis e funcionais, para famílias, viajantes internacionais e executivos, no bairro El Golf, a melhor localização de Santiago.",
+        link: "https://www.time.cl/alojamientos/time-suite/",
+        mainImage: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=400",
+        bgImage: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner time-logo">
+          <span class="time-brand grey">time</span>
+          <div class="logo-text-group">
+            <span class="logo-main">SUITE</span>
+            <span class="logo-sub">Comfort Apartments</span>
+          </div>
+        </div>`
+      },
+      {
+        id: "stay",
+        eyebrow: "Apartamentos Práticos",
+        name: "ESSENTIAL APARTMENTS",
+        description: "Apartamentos amplios e práticos, ideais para estadias longas. Seu refúgio no bairro El Golf, a melhor localização de Santiago.",
+        link: "https://www.time.cl/alojamientos/time-stay/",
+        mainImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=800",
+        thumbImage: "https://images.unsplash.com/photo-1548623966-2d17d52ef4a4?auto=format&fit=crop&q=80&w=400",
+        bgImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=1200",
+        logoHtml: `<div class="logo-tab-inner time-logo">
+          <span class="time-brand">time</span>
+          <div class="logo-text-group">
+            <span class="logo-main">STAY</span>
+            <span class="logo-sub">Essential Apartments</span>
+          </div>
+        </div>`
+      }
+    ]
+  }
+};
+
+const t = translations[lang as keyof typeof translations] || translations.es;
+const properties = t.properties;
+---
+<section class="properties-replica-section" id="propiedades">
+  <div class="properties-header-area">
+    <h2 class="main-section-title" data-t="prop-title">{t.title}</h2>
+    <div class="divider-line"></div>
+    
+    <!-- Logo-based Tab buttons -->
+    <div class="logo-tabs-container">
+      {properties.map((prop, idx) => (
+        <button class={`logo-tab-btn ${idx === 0 ? 'is-active' : ''}`} data-id={prop.id} set:html={prop.logoHtml}></button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Main content wrapper -->
+  <div class="replica-wrapper">
+    <!-- Grayscale background watermark of the active property -->
+    <div class="watermark-bg" id="prop-watermark-bg"></div>
+
+    <div class="replica-content">
+      <!-- Left side: text details and smaller thumbnail -->
+      <div class="left-pane">
+        <div class="text-block">
+          <span class="prop-eyebrow" id="prop-eyebrow">{properties[0].eyebrow}</span>
+          <h3 class="prop-title" id="prop-title">{properties[0].name}</h3>
+          
+          <div class="desc-row">
+            <p class="prop-desc" id="prop-desc">{properties[0].description}</p>
+            <a href={properties[0].link} target="_blank" rel="noopener noreferrer" class="ver-mas-btn" id="prop-link">
+              <span data-t="prop-verMas">{t.verMas}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="small-thumbnail-container">
+          <img src={properties[0].thumbImage} alt="Thumbnail view" class="small-thumb-img" id="prop-thumb" />
+        </div>
+      </div>
+
+      <!-- Right side: Big Main Image -->
+      <div class="right-pane">
+        <div class="large-image-container">
+          <img src={properties[0].mainImage} alt="Main property view" class="large-feature-img" id="prop-main" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .properties-replica-section {
+    padding: 80px 40px;
+    background-color: #e5e5e5; /* Gray background matching the screenshot */
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .properties-header-area {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .main-section-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: #333333;
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+
+  .divider-line {
+    width: 100%;
+    height: 1px;
+    background-color: #aaaaaa;
+    margin-bottom: 12px;
+  }
+
+  /* Logo Tabs container styling */
+  .logo-tabs-container {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .logo-tab-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 0;
+    transition: opacity 0.2s ease, border-bottom 0.2s ease;
+    border-bottom: 2px solid transparent;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo-tab-btn.is-active {
+    border-bottom: 2px solid #000000;
+  }
+
+  /* Logo styles inside buttons */
+  :global(.logo-tab-inner) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+
+  :global(.logo-circle) {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #d15b28; /* Rugendas orange circle logo shape */
+    display: inline-block;
+  }
+
+  :global(.logo-text-group) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global(.logo-main) {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.1;
+    letter-spacing: 0.05em;
+  }
+
+  :global(.logo-sub) {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    color: #666666;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+
+  :global(.time-brand) {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #111111;
+    letter-spacing: -0.03em;
+  }
+
+  :global(.time-brand.grey) {
+    color: #888888;
+  }
+
+  /* Main Replica Wrapper */
+  .replica-wrapper {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 500px;
+    overflow: hidden;
+  }
+
+  /* Faint grayscale backdrop image watermark */
+  .watermark-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1200');
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(100%) brightness(1.2) opacity(0.18);
+    z-index: 0;
+    pointer-events: none;
+    transition: background-image 0.5s ease;
+  }
+
+  .replica-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: end; /* Align bottoms matching desktop layout screenshot */
+    padding-top: 20px;
+  }
+
+  /* Left Pane */
+  .left-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .text-block {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .prop-eyebrow {
+    font-size: 20px;
+    font-weight: 300;
+    color: #444444;
+    display: block;
+    margin: 0;
+  }
+
+  .prop-title {
+    font-size: 38px;
+    font-weight: 300; /* Thin font title matching screenshot */
+    color: #111111;
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+
+  .desc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-top: 10px;
+  }
+
+  .prop-desc {
+    font-size: 13px;
+    color: #444444;
+    line-height: 1.6;
+    max-width: 320px;
+    margin: 0;
+  }
+
+  .ver-mas-btn {
+    font-size: 14px;
+    color: #0044cc;
+    text-decoration: underline;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+  }
+
+  .ver-mas-btn:hover {
+    opacity: 0.7;
+  }
+
+  /* Small Thumbnail */
+  .small-thumbnail-container {
+    width: 250px;
+    height: 160px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border: 3px solid #ffffff;
+    background-color: #cccccc;
+  }
+
+  .small-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Right Pane */
+  .right-pane {
+    width: 100%;
+  }
+
+  .large-image-container {
+    width: 100%;
+    max-width: 580px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    border: 4px solid #ffffff;
+    background-color: #cccccc;
+  }
+
+  .large-feature-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Responsive viewports */
+  @media (max-width: 1024px) {
+    .properties-replica-section {
+      padding: 60px 20px;
+    }
+    .logo-tabs-container {
+      gap: 20px;
+    }
+    .replica-content {
+      gap: 30px;
+    }
+    .prop-title {
+      font-size: 30px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .replica-content {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+    .left-pane {
+      gap: 30px;
+    }
+    .desc-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .small-thumbnail-container {
+      display: none; /* Hidden on mobile to prioritize main image matching clean view */
+    }
+  }
+</style>
+
+<script define:vars={{ properties }}>
+  const tabButtons = document.querySelectorAll('.logo-tab-btn');
+  const propEyebrow = document.getElementById('prop-eyebrow');
+  const propTitle = document.getElementById('prop-title');
+  const propDesc = document.getElementById('prop-desc');
+  const propLink = document.getElementById('prop-link');
+  const propThumb = document.getElementById('prop-thumb');
+  const propMain = document.getElementById('prop-main');
+  const watermarkBg = document.getElementById('prop-watermark-bg');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // Remove active states
+      tabButtons.forEach(b => b.classList.remove('is-active'));
+      // Add active state to clicked button
+      btn.classList.add('is-active');
+
+      const targetId = btn.getAttribute('data-id');
+      const property = properties.find(p => p.id === targetId);
+
+      if (property) {
+        // Fade out transition
+        if (propMain) propMain.style.opacity = '0.3';
+        if (propThumb) propThumb.style.opacity = '0.3';
+
+        setTimeout(() => {
+          if (propEyebrow) propEyebrow.textContent = property.eyebrow;
+          if (propTitle) propTitle.textContent = property.name;
+          if (propDesc) propDesc.textContent = property.description;
+          if (propLink) propLink.setAttribute('href', property.link);
+          if (propThumb) {
+            propThumb.setAttribute('src', property.thumbImage);
+            propThumb.style.opacity = '1';
+          }
+          if (propMain) {
+            propMain.setAttribute('src', property.mainImage);
+            propMain.style.opacity = '1';
+          }
+          if (watermarkBg) {
+            watermarkBg.style.backgroundImage = `url('${property.bgImage}')`;
+          }
+        }, 150);
+      }
+    });
+  });
+</script>

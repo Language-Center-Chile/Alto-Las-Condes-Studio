@@ -1,0 +1,339 @@
+---
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'es' } = Astro.props;
+
+const translations = {
+  es: {
+    brand: "Alto Las Condes Studio",
+    bookNow: "Reservar Ahora",
+    exploreStudio: "Explorar Studio",
+    slides: [
+      {
+        title: "Estadía Exclusiva en Las Condes",
+        description: "Studio moderno, luminoso y completamente equipado para tu comodidad."
+      },
+      {
+        title: "Ubicación Inmejorable",
+        description: "A pasos de centros comerciales, gastronomía y conectividad de primer nivel."
+      },
+      {
+        title: "Diseño y Sofisticación",
+        description: "Detalles pensados para ofrecerte una experiencia premium y memorable."
+      }
+    ]
+  },
+  en: {
+    brand: "Alto Las Condes Studio",
+    bookNow: "Book Now",
+    exploreStudio: "Explore Studio",
+    slides: [
+      {
+        title: "Exclusive Stay in Las Condes",
+        description: "Modern, bright, and fully equipped studio apartment."
+      },
+      {
+        title: "Unbeatable Location",
+        description: "Steps from shopping centers, restaurants, and excellent connectivity."
+      },
+      {
+        title: "Design & Comfort",
+        description: "Details crafted to offer you a premium and memorable experience."
+      }
+    ]
+  },
+  pt: {
+    brand: "Alto Las Condes Studio",
+    bookNow: "Reservar Agora",
+    exploreStudio: "Explorar Studio",
+    slides: [
+      {
+        title: "Estadia Exclusiva em Las Condes",
+        description: "Studio moderno, luminoso e totalmente equipado para o seu conforto."
+      },
+      {
+        title: "Localização Imbatível",
+        description: "A poucos passos de centros comerciais, gastronomia e conectividade de alto padrão."
+      },
+      {
+        title: "Design & Conforto",
+        description: "Detalhes pensados para lhe oferecer uma experiência premium e memorável."
+      }
+    ]
+  }
+};
+
+const t = translations[lang as keyof typeof translations] || translations.es;
+
+const slideImages = [
+  "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80",
+  "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1920&q=80"
+];
+
+const slides = t.slides.map((slide, index) => ({
+  ...slide,
+  image: slideImages[index]
+}));
+---
+
+<section id="inicio" class="relative w-full h-[75vh] md:h-[85vh] overflow-hidden bg-zinc-950 select-none">
+  <!-- Slides Container -->
+  <div class="absolute inset-0 w-full h-full">
+    {slides.map((slide, index) => (
+      <div 
+        class={`hero-slide absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out ${index === 0 ? 'active opacity-100 z-10' : 'z-0'}`}
+        data-index={index}
+      >
+        <img 
+          src={slide.image} 
+          alt={slide.title}
+          class="hero-image w-full h-full object-cover transition-transform duration-[6000ms] ease-out scale-100"
+        />
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/40 to-zinc-950/30"></div>
+      </div>
+    ))}
+  </div>
+
+  <!-- Content Overlay (Glassmorphism card) -->
+  <div class="absolute inset-0 z-20 flex flex-col justify-end pb-16 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <div 
+      class="max-w-2xl bg-zinc-900/60 dark:bg-zinc-950/60 backdrop-blur-md border border-white/10 p-6 md:p-8 rounded-2xl md:rounded-3xl shadow-2xl transition-all duration-700 translate-y-4 opacity-0"
+      id="hero-content-card"
+    >
+      <span class="inline-block text-xs md:text-sm font-semibold tracking-widest text-brand-accent uppercase mb-2 md:mb-3" data-t="hero-brand">
+        {t.brand}
+      </span>
+      <h1 
+        id="hero-title"
+        class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-3 md:mb-4 leading-tight font-display"
+      >
+        {slides[0].title}
+      </h1>
+      <p 
+        id="hero-desc"
+        class="text-sm md:text-lg text-zinc-300 mb-6 font-body leading-relaxed"
+      >
+        {slides[0].description}
+      </p>
+      
+      <div class="flex items-center gap-4">
+        <a 
+          href="https://wa.me/56912345678?text=Hola,%20me%20gustaría%20consultar%20disponibilidad" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-accent hover:bg-brand-sand text-white font-semibold text-sm shadow-lg shadow-brand-accent/20 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
+          data-t="hero-bookNow"
+        >
+          {t.bookNow}
+        </a>
+        <a 
+          href="#habitaciones" 
+          class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/20 hover:border-white/40 text-white font-semibold text-sm backdrop-blur-xs hover:bg-white/5 active:scale-[0.98] transition-all duration-300"
+          data-t="hero-explore"
+        >
+          {t.exploreStudio}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Bottom Progress Dots -->
+  <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-25 flex items-center space-x-3">
+    {slides.map((_, index) => (
+      <button
+        class={`hero-dot w-2 h-2 rounded-full transition-all duration-300 cursor-pointer ${index === 0 ? 'bg-brand-accent w-6' : 'bg-white/40 hover:bg-white/70'}`}
+        data-index={index}
+        aria-label={`Slide ${index + 1}`}
+      />
+    ))}
+  </div>
+</section>
+
+<style>
+  /* Custom zoom animations for active slides */
+  .hero-slide.active .hero-image {
+    transform: scale(1.06);
+  }
+  
+  .font-display {
+    font-family: var(--font-display), 'Syne', sans-serif;
+  }
+  .font-body {
+    font-family: var(--font-body), 'DM Sans', sans-serif;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const slideElements = document.querySelectorAll('.hero-slide');
+    const dotElements = document.querySelectorAll('.hero-dot');
+    const contentCard = document.getElementById('hero-content-card');
+    const titleElement = document.getElementById('hero-title');
+    const descElement = document.getElementById('hero-desc');
+    
+    // Define the client-side slides translation dictionary
+    const heroSlides = {
+      es: [
+        {
+          title: "Estadía Exclusiva en Las Condes",
+          description: "Studio moderno, luminoso y completamente equipado para tu comodidad."
+        },
+        {
+          title: "Ubicación Inmejorable",
+          description: "A pasos de centros comerciales, gastronomía y conectividad de primer nivel."
+        },
+        {
+          title: "Diseño y Sofisticación",
+          description: "Detalles pensados para ofrecerte una experiencia premium y memorable."
+        }
+      ],
+      en: [
+        {
+          title: "Exclusive Stay in Las Condes",
+          description: "Modern, bright, and fully equipped studio apartment."
+        },
+        {
+          title: "Unbeatable Location",
+          description: "Steps from shopping centers, restaurants, and excellent connectivity."
+        },
+        {
+          title: "Design & Comfort",
+          description: "Details crafted to offer you a premium and memorable experience."
+        }
+      ],
+      pt: [
+        {
+          title: "Estadia Exclusiva em Las Condes",
+          description: "Studio moderno, luminoso e totalmente equipado para o seu conforto."
+        },
+        {
+          title: "Localização Imbatível",
+          description: "A poucos passos de centros comerciais, gastronomia e conectividade de alto padrão."
+        },
+        {
+          title: "Design & Conforto",
+          description: "Detalhes pensados para lhe oferecer uma experiência premium e memorável."
+        }
+      ]
+    };
+
+    function getSlidesData() {
+      const currentLang = document.documentElement.getAttribute('lang') || 'es';
+      return heroSlides[currentLang] || heroSlides.es;
+    }
+
+    let currentIndex = 0;
+    const intervalTime = 6000; // 6 seconds per slide
+    let slideInterval;
+
+    // Set initial text based on the client language immediately
+    function applyInitialSlideLanguage() {
+      const initialSlides = getSlidesData();
+      if (titleElement && descElement && initialSlides[currentIndex]) {
+        titleElement.textContent = initialSlides[currentIndex].title;
+        descElement.textContent = initialSlides[currentIndex].description;
+      }
+    }
+
+    applyInitialSlideLanguage();
+    // Re-apply whenever language switches (observer setup)
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === "attributes" && mutation.attributeName === "lang") {
+          applyInitialSlideLanguage();
+        }
+      });
+    });
+    observer.observe(document.documentElement, { attributes: true });
+
+    // Trigger initial slide animations
+    if (contentCard) {
+      setTimeout(() => {
+        contentCard.classList.remove('translate-y-4', 'opacity-0');
+        contentCard.classList.add('translate-y-0', 'opacity-100');
+      }, 200);
+      
+      const firstImg = slideElements[0]?.querySelector('.hero-image');
+      if (firstImg) {
+        firstImg.classList.remove('scale-100');
+        firstImg.classList.add('scale-105');
+      }
+    }
+
+    function showSlide(index) {
+      if (index === currentIndex) return;
+
+      // Update slide active classes
+      slideElements.forEach((slide, i) => {
+        const img = slide.querySelector('.hero-image');
+        if (i === index) {
+          slide.classList.add('active', 'opacity-100', 'z-10');
+          slide.classList.remove('opacity-0', 'z-0');
+          if (img) {
+            img.style.transform = 'scale(1.06)';
+          }
+        } else {
+          slide.classList.remove('active', 'opacity-100', 'z-10');
+          slide.classList.add('opacity-0', 'z-0');
+          if (img) {
+            img.style.transform = 'scale(1.00)';
+          }
+        }
+      });
+
+      // Update active text on the card with a clean fade-out / fade-in transition
+      if (titleElement && descElement) {
+        titleElement.style.opacity = '0';
+        descElement.style.opacity = '0';
+        
+        setTimeout(() => {
+          const currentSlides = getSlidesData();
+          titleElement.textContent = currentSlides[index].title;
+          descElement.textContent = currentSlides[index].description;
+          titleElement.style.opacity = '1';
+          descElement.style.opacity = '1';
+        }, 300);
+      }
+
+      // Update dots indicator
+      dotElements.forEach((dot, i) => {
+        if (i === index) {
+          dot.classList.add('bg-brand-accent', 'w-6');
+          dot.classList.remove('bg-white/40');
+        } else {
+          dot.classList.remove('bg-brand-accent', 'w-6');
+          dot.classList.add('bg-white/40');
+        }
+      });
+
+      currentIndex = index;
+    }
+
+    function nextSlide() {
+      const currentSlides = getSlidesData();
+      const nextIndex = (currentIndex + 1) % currentSlides.length;
+      showSlide(nextIndex);
+    }
+
+    function startAutoplay() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(nextSlide, intervalTime);
+    }
+
+    // Add manual dot clicks to still allow sutil navigation
+    dotElements.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const index = parseInt(dot.getAttribute('data-index') || '0', 10);
+        showSlide(index);
+        startAutoplay(); // Reset timer on interaction
+      });
+    });
+
+    // Start rotation
+    startAutoplay();
+  });
+</script>

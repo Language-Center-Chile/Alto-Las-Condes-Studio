@@ -1,0 +1,543 @@
+---
+const reviews = [
+  {
+    name: "Olga",
+    comments: "14 comentarios",
+    country: "Argentina",
+    room: "Apartamento",
+    nights: "5 noches",
+    date: "marzo de 2026",
+    tripType: "Persona que viaja sola",
+    rating: "10",
+    title: "Bellísimo, nuevo y todo de calidad. A 100 mts A. Las Condes. La anfitriona Ailén, muy cálida y atenta.",
+    text: "El diseño del dpto. Tipo nórdico, todo a estrenar. Toallas y ropa de cama de calidad. Impecable! Nada para criticar. Un lujito!"
+  },
+  {
+    name: "Carlos",
+    comments: "2 comentarios",
+    country: "Chile",
+    room: "Apartamento",
+    nights: "3 noches",
+    date: "marzo de 2026",
+    tripType: "En pareja",
+    rating: "10",
+    title: "Excepcional",
+    text: "El lugar es muy tranquilo y sumamente limpio. Está muy bien ubicado. Se puede ir caminando al Mall Altos de Las Condes. Bastante cerca se encuentran centros hospitalarios de renombre. Los anfitriones son muy amables y están pendientes de las necesidades de los huéspedes. Altamente recomendable."
+  },
+  {
+    name: "Roxana",
+    comments: "3 comentarios",
+    country: "Chile",
+    room: "Apartamento de 1 dormitorio",
+    nights: "2 noches",
+    date: "mayo de 2026",
+    tripType: "Persona que viaja sola",
+    rating: "10",
+    title: "Excepcional",
+    text: "Excelente alojamiento, cómodo, acogedor, impecable, tranquilo, muy bien ubicado. La atención fue muy amable y siempre estuvieron atentos a cualquier necesidad, totalmente recomendable."
+  },
+  {
+    name: "Malaguarnera",
+    comments: "2 comentarios",
+    country: "Argentina",
+    room: "Apartamento de 1 dormitorio",
+    nights: "3 noches",
+    date: "marzo de 2025",
+    tripType: "En familia",
+    rating: "10",
+    title: "Departamento en barrio las condes espectacular",
+    text: "La ubicación es excelente, a pocos pasos del centro comercial las condes, se nota un barrio muy seguro con cámaras por todos lados, cómodo, con todo lo necesario para pasar una excelente estadía. La dueña nos atendió diez puntos, vive al lado lo cual cualquier inconveniente está siempre a disposición."
+  },
+  {
+    name: "Michael",
+    comments: "31 comentarios",
+    country: "Chile",
+    room: "Apartamento de 1 dormitorio",
+    nights: "3 noches",
+    date: "marzo de 2025",
+    tripType: "En pareja",
+    rating: "10",
+    title: "Excepcional",
+    text: "Excelente ubicación a 100m del Mall Alto Las Condes. En la mañana olorcito a Eucaliptus en la terraza, rrrico. Cocina equipadísima."
+  },
+  {
+    name: "Silvana",
+    comments: "12 comentarios",
+    country: "Argentina",
+    room: "Apartamento de 1 dormitorio",
+    nights: "1 noche",
+    date: "febrero de 2025",
+    tripType: "En pareja",
+    rating: "10",
+    title: "Hermoso departamento, super recomendable!",
+    text: "Súper limpio, luminoso, instalaciones modernas. Ailen divina, nos atendió excelente y se comunicó constantemente con nosotros. Lo re recomiendo, y obviamente volveremos!"
+  },
+  {
+    name: "Matias",
+    comments: "10 comentarios",
+    country: "Chile",
+    room: "Apartamento de 1 dormitorio",
+    nights: "2 noches",
+    date: "noviembre de 2024",
+    tripType: "En pareja",
+    rating: "10",
+    title: "SUPER EQUIPADO",
+    text: "ARTEFACTOS Y ELECTRODOMESTICOS IMPECABLES Y NUEVOS. BAÑO IMPECABLE CON SECADOR TOALLAS ELECTRICO Y ARTEFACTOS NUEVOS."
+  },
+  {
+    name: "Esteban",
+    comments: "11 comentarios",
+    country: "Chile",
+    room: "Apartamento de 1 dormitorio",
+    nights: "1 noche",
+    date: "agosto de 2024",
+    tripType: "En pareja",
+    rating: "10",
+    title: "Asombroso y tranquilo",
+    text: "La seguridad y tranquilidad del sector, la comodidad para descansar y poder comer, calefacción y tv con smart tv, y una excelente anfitriona."
+  }
+];
+---
+<section class="real-stories-section">
+  <div class="stories-container">
+    <div class="stories-header">
+      <span class="eyebrow">Opiniones de Huéspedes</span>
+      <h2 class="stories-title">Real Stories</h2>
+      <p class="stories-subtitle">
+        Conoce la experiencia directa de quienes se han hospedado en nuestros apartamentos. Calidad, ubicación y calidez avaladas por las mejores puntuaciones.
+      </p>
+    </div>
+
+    <!-- Testimonial Slider Frame -->
+    <div class="slider-wrapper">
+      <div class="slider-track" id="testimonial-track">
+        {reviews.map((review) => (
+          <div class="testimonial-card">
+            <div class="card-top">
+              <div class="reviewer-meta">
+                <div class="reviewer-avatar">
+                  {review.name.charAt(0)}
+                </div>
+                <div>
+                  <h4 class="reviewer-name">{review.name}</h4>
+                  <span class="reviewer-origin">{review.country} • {review.tripType}</span>
+                </div>
+              </div>
+              <div class="rating-badge">
+                <span class="rating-val">{review.rating}</span>
+                <span class="rating-max">/10</span>
+              </div>
+            </div>
+
+            <div class="card-details-sub">
+              <span>{review.room}</span> • <span>{review.nights}</span> • <span class="stay-date">{review.date}</span>
+            </div>
+
+            <h5 class="review-title">"{review.title}"</h5>
+            <p class="review-text">{review.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Navigation Arrows -->
+      <button class="slider-arrow prev" id="slider-prev-btn" aria-label="Anterior">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="slider-arrow next" id="slider-next-btn" aria-label="Siguiente">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- Pagination dots -->
+      <div class="slider-dots" id="slider-dots-container"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .real-stories-section {
+    padding: 100px 24px;
+    background-color: #0f0000; /* Replicating black/dark background of theplace.cl reviews */
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .stories-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .stories-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .stories-title {
+    font-size: 38px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .stories-subtitle {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+  }
+
+  /* Slider Styling */
+  .slider-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .slider-track {
+    display: flex;
+    gap: 24px;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: grab;
+  }
+
+  .slider-track:active {
+    cursor: grabbing;
+  }
+
+  /* Testimonial Card */
+  .testimonial-card {
+    flex: 0 0 calc(33.333% - 16px);
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .testimonial-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .reviewer-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #a16207;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+  }
+
+  .reviewer-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .reviewer-origin {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .rating-badge {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .rating-val {
+    color: #ffffff;
+  }
+
+  .rating-max {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-left: 2px;
+  }
+
+  .card-details-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .review-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.4;
+    margin: 0 0 12px 0;
+    font-style: italic;
+  }
+
+  .review-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  /* Slider Navigation */
+  .slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #ffffff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, transform 0.2s;
+    z-index: 10;
+  }
+
+  .slider-arrow:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-50%) scale(1.05);
+  }
+
+  .slider-arrow.prev {
+    left: -64px;
+  }
+
+  .slider-arrow.next {
+    right: -64px;
+  }
+
+  .slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 40px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    padding: 0;
+  }
+
+  .dot.is-active {
+    background-color: #ffffff;
+    transform: scale(1.2);
+  }
+
+  /* Responsiveness */
+  @media (max-width: 1300px) {
+    .slider-arrow.prev {
+      left: -20px;
+      background-color: rgba(15, 0, 0, 0.8);
+    }
+    .slider-arrow.next {
+      right: -20px;
+      background-color: rgba(15, 0, 0, 0.8);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .testimonial-card {
+      flex: 0 0 calc(50% - 12px);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .testimonial-card {
+      flex: 0 0 100%;
+    }
+    .stories-title {
+      font-size: 30px;
+    }
+    .testimonial-card {
+      padding: 24px;
+    }
+  }
+</style>
+
+<script>
+  class TestimonialSlider {
+    private track: HTMLElement | null = null;
+    private prevBtn: HTMLElement | null = null;
+    private nextBtn: HTMLElement | null = null;
+    private dotsContainer: HTMLElement | null = null;
+    private cards: HTMLElement[] = [];
+    private currentIndex = 0;
+    private itemsPerSlide = 3;
+    private maxIndex = 0;
+
+    constructor() {
+      this.track = document.getElementById('testimonial-track');
+      this.prevBtn = document.getElementById('slider-prev-btn');
+      this.nextBtn = document.getElementById('slider-next-btn');
+      this.dotsContainer = document.getElementById('slider-dots-container');
+      this.cards = Array.from(this.track?.querySelectorAll('.testimonial-card') || []) as HTMLElement[];
+      
+      if (!this.track || this.cards.length === 0) return;
+
+      this.currentIndex = 0;
+      this.itemsPerSlide = this.calculateItemsPerSlide();
+      this.maxIndex = Math.max(0, this.cards.length - this.itemsPerSlide);
+
+      this.initDots();
+      this.updateSlider();
+
+      window.addEventListener('resize', () => {
+        const prevItems = this.itemsPerSlide;
+        this.itemsPerSlide = this.calculateItemsPerSlide();
+        this.maxIndex = Math.max(0, this.cards.length - this.itemsPerSlide);
+        
+        if (prevItems !== this.itemsPerSlide) {
+          this.currentIndex = Math.min(this.currentIndex, this.maxIndex);
+          this.initDots();
+          this.updateSlider();
+        }
+      });
+
+      this.prevBtn?.addEventListener('click', () => this.slide('prev'));
+      this.nextBtn?.addEventListener('click', () => this.slide('next'));
+
+      // Touch & Drag Support
+      let startX = 0;
+      let isDragging = false;
+
+      this.track.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        isDragging = true;
+      });
+
+      this.track.addEventListener('touchmove', (e) => {
+        if (!isDragging || !this.track) return;
+        const currentX = e.touches[0].clientX;
+        const diff = currentX - startX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0 && this.currentIndex > 0) {
+            this.slide('prev');
+            isDragging = false;
+          } else if (diff < 0 && this.currentIndex < this.maxIndex) {
+            this.slide('next');
+            isDragging = false;
+          }
+        }
+      });
+
+      this.track.addEventListener('touchend', () => isDragging = false);
+    }
+
+    calculateItemsPerSlide() {
+      const width = window.innerWidth;
+      if (width <= 680) return 1;
+      if (width <= 1024) return 2;
+      return 3;
+    }
+
+    initDots() {
+      if (!this.dotsContainer) return;
+      this.dotsContainer.innerHTML = '';
+      const dotCount = this.maxIndex + 1;
+      for (let i = 0; i < dotCount; i++) {
+        const dot = document.createElement('button');
+        dot.className = `dot ${i === this.currentIndex ? 'is-active' : ''}`;
+        dot.setAttribute('aria-label', `Ir al testimonio ${i + 1}`);
+        dot.addEventListener('click', () => {
+          this.currentIndex = i;
+          this.updateSlider();
+        });
+        this.dotsContainer.appendChild(dot);
+      }
+    }
+
+    slide(direction: 'prev' | 'next') {
+      if (direction === 'prev' && this.currentIndex > 0) {
+        this.currentIndex--;
+      } else if (direction === 'next' && this.currentIndex < this.maxIndex) {
+        this.currentIndex++;
+      }
+      this.updateSlider();
+    }
+
+    updateSlider() {
+      if (!this.track || this.cards.length === 0) return;
+      const cardWidth = this.cards[0].offsetWidth;
+      const gap = 24;
+      const translateAmount = this.currentIndex * (cardWidth + gap);
+      this.track.style.transform = `translateX(-${translateAmount}px)`;
+      
+      // Update Arrow state
+      if (this.prevBtn) {
+        this.prevBtn.style.opacity = this.currentIndex === 0 ? '0.3' : '1';
+        this.prevBtn.style.pointerEvents = this.currentIndex === 0 ? 'none' : 'auto';
+      }
+      if (this.nextBtn) {
+        this.nextBtn.style.opacity = this.currentIndex === this.maxIndex ? '0.3' : '1';
+        this.nextBtn.style.pointerEvents = this.currentIndex === this.maxIndex ? 'none' : 'auto';
+      }
+
+      // Update dots
+      const dots = Array.from(this.dotsContainer?.querySelectorAll('.dot') || []);
+      dots.forEach((dot, idx) => {
+        if (idx === this.currentIndex) dot.classList.add('is-active');
+        else dot.classList.remove('is-active');
+      });
+    }
+  }
+
+  // Initialize Slider on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    new TestimonialSlider();
+  });
+</script>

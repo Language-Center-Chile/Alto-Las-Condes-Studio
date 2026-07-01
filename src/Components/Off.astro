@@ -1,0 +1,115 @@
+---
+import Button from '../Components/Button.astro'
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = 'es' } = Astro.props;
+
+const translations = {
+  es: {
+    banner: "Reserva directo: 10% OFF | Members: 15% OFF",
+    btn: "IR",
+    close: "Cerrar banner"
+  },
+  en: {
+    banner: "Book direct: 10% OFF | Members: 15% OFF",
+    btn: "GO",
+    close: "Close banner"
+  },
+  pt: {
+    banner: "Reserve direto: 10% OFF | Members: 15% OFF",
+    btn: "IR",
+    close: "Fechar banner"
+  }
+};
+
+const t = translations[lang as keyof typeof translations] || translations.es;
+---
+<div class="off-banner">
+    <p class="off-text">
+        <span id="off-text" data-t="off-banner">{t.banner}</span> 
+        <Button href={`#contacto`} title={t.btn} data-t="off-btn" />
+    </p>
+    <button id="close-banner" aria-label={t.close}>&times;</button>
+</div>
+
+<style>
+    .off-banner {
+        position: relative;
+        background-color: #000000;
+        /* Apply slide-down animation on entry */
+        animation: slideDown 0.8s ease-out forwards;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-height: 100px;
+        overflow: hidden;
+        opacity: 1;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                    padding 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                    opacity 0.3s ease-out;
+    }
+    .off-banner.fade-out {
+        max-height: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        opacity: 0 !important;
+    }
+    p {
+        margin: 0;
+        text-align: center;
+        padding: 10px 0;
+    }
+    #off-text {
+        color: #ffffff;
+        margin-right: 8px;
+    }
+    #close-banner {
+        position: absolute;
+        right: 20px;
+        background: none;
+        border: none;
+        color: #ffffff;
+        font-size: 24px;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+        padding: 0;
+        line-height: 1;
+    }
+    #close-banner:hover {
+        opacity: 1;
+    }
+    @keyframes slideDown{
+        0% {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        100% {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+</style>
+
+<script>
+    const closeBtn = document.getElementById('close-banner');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            const banner = closeBtn.closest('.off-banner');
+            if (banner) {
+                banner.classList.add('fade-out');
+                banner.addEventListener('transitionend', (e) => {
+                    if ((e as TransitionEvent).propertyName === 'max-height') {
+                        (banner as HTMLElement).style.display = 'none';
+                    }
+                });
+            }
+        });
+    }
+</script>
+
+
+
